@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://rlyquvdvhmsagslqzhoe.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#0e1116">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Gold Bot</title>
+</head>
+<body>
+
+<div id="login" class="screen" hidden>
+  <div class="loginbox">
+    <h1>Gold Bot</h1>
+    <p class="muted">Sign in with your owner account.</p>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" type="submit" class="big go">Sign in</button>
+    </form>
+    <p id="loginMsg" class="msg" role="alert"></p>
+    <p id="configMsg" class="msg" hidden>This page is not configured yet: put your publishable key in config.js.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header id="top">
+    <div class="chips">
+      <span id="chipPc" class="chip">PC …</span>
+      <span id="chipMode" class="chip">mode …</span>
+      <span id="chipExec" class="chip">executor …</span>
+    </div>
+    <div class="topbtns">
+      <button id="installBtn" class="small" hidden>Install app</button>
+      <button id="signoutBtn" class="small">Sign out</button>
+    </div>
+  </header>
+
+  <div id="banners"></div>
+
+  <main>
+    <section id="pendingSec" hidden>
+      <h2>Needs your decision</h2>
+      <div id="pending"></div>
+    </section>
+
+    <section>
+      <h2>Controls</h2>
+      <p id="account" class="muted">Account …</p>
+      <div class="row">
+        <button id="stopBtn" class="big stop">EMERGENCY STOP</button>
+        <button id="modeBtn" class="big">Mode</button>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+      <div id="cmdlist" class="cmdlist"></div>
+    </section>
+
+    <section>
+      <h2>Market</h2>
+      <div class="row">
+        <select id="symsel" aria-label="Market"></select>
+        <div id="price" class="price">–</div>
+      </div>
+      <div id="tfbtns" class="row tf"></div>
+      <div id="chart" class="chart"></div>
+      <div class="table-wrap"><table id="summary"><thead><tr><th>TF</th><th>Close</th><th>RSI</th><th>ATR</th><th>Trend</th></tr></thead><tbody></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Signals</h2>
+      <div id="sigs"></div>
+    </section>
+
+    <section>
+      <h2>Trades</h2>
+      <div id="trades"></div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
